@@ -10,17 +10,43 @@
 FROM alpine:3.20.10
 
 RUN apk add --no-cache frr \
-  iproute2 \
-  iputils \
-  tcpdump \
-  curl
+	tini \
+	util-linux \
+	iproute2 \
+	iputils \
+	tcpdump \
+	curl
 
-CMD ["/bin/sh"]
+COPY tools/init.sh /usr/lib/frr/docker-start
+
+RUN chmod +x /usr/lib/frr/docker-start
+
+ENTRYPOINT ["/sbin/tini", "--"]
+
+CMD ["/usr/lib/frr/docker-start"]
 ```
 
 *Note: iproute2 contains: ip, ss(socket statics), tc(trafiic control), bridge(bridge configuration), ip rule.*
 *iputils contains: ping, arping, tracepath, clockdiff.*
 *tcpdump: network packet capture tool*
+
+## Create init.sh
+
+```sh
+#!/bin/sh
+
+/usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000
+/usr/lib/frr/bgpd -d -F traditional -A 127.0.0.1
+/usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1
+/usr/lib/frr/isisd -d -F traditional -A 127.0.0.1
+/usr/lib/frr/mgmtd -d
+
+exec tail -f /dev/null
+```
+
+**-F** stands for **Features**, so the daemon use all traditional feature with this option. By default, FRR 10 migrated to a modern architecture based on YANG (language for modeling standards datas) and try to use this profile.
+
+**-A** stands for **Address** to specify IP address in which the daemon is listening to. Administrator use localhost to avoid access for external people.
 
 ## Add inet addr
 
