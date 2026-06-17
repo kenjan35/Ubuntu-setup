@@ -98,3 +98,23 @@ Finally, add your user into these groups: ubridge libvirt kvm wireshark docker
 ```sh
 sudo usermod -aG ubridge,libvirt,kvm,wireshark,docker $(whoami)
 ```
+
+Suppose the user starts GNS3 and creates:
+
+```sh
+Router1 ---- Router2
+```
+
+The topology file can be created.
+
+But when they click Start:
+
+QEMU VMs may fail to launch.
+Network links may fail to initialize.
+Errors such as:
+- "Permission denied"
+- "Cannot access /dev/kvm"
+- "Failed to connect to libvirt"
+- "Unable to start uBridge"
+
+may appear.
