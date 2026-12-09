@@ -1,0 +1,1 @@
+**Virtual Extensible Local-Area Networks (VXLAN)**: Internet Engineering Task Force (IETF) network virtualization technology standard. They allow a single physical network to be shared by multiple different organizations, or "tenants", without any one tenant being able to see the network traffic of any other. ([HPE doc](https://www.hpe.com/emea_europe/en/what-is/vxlan.html))
