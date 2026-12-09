@@ -125,54 +125,6 @@ exec tail -f /dev/null
 
 **-A** stands for **Address** to specify IP address in which the daemon is listening to. Administrator use localhost to avoid access for external people.
 
-#### Add inet addr
-
-To add an IP address to interface eth0:
-
-```sh
-sudo ip addr add ip_address/mask dev eth0
-```
-
-Activate the interface:
-
-```sh
-sudo ip link set eth0 up
-```
-
-#### Set up the bridge and vxlan
-
-Create bridge
-
-```sh
-ip link add br0 type bridge
-```
-
-Activate br0 interface
-
-```sh
-ip link set br0 up
-```
-
-Create vxlan in eth0
-
-```sh
-/sbin/ip link add vxlan10 type vxlan id 10 dev eth0 remote ip_address_other/mask dstport 4789
-```
-*Note: We need to specify /sbin/ip because busybox contains an old version and incomplete, which can't set id into 10 and dstport into 4789.*
-
-Activate vxlan10 interface
-
-```sh
-ip link set vxlan10 up
-ip link set vxlan10 master br0
-```
-
-To show some details about interface
-
-```sh
-ip -d show link
-```
-
 ## Terminology
 **FRRouting (FRR)**: IP routing protocol suite for Unix and Linux platforms.
 FRR includes protocol daemons for Border Gateway Protocol (BGP), Intermediate System to Intermediate System (IS-IS), Label Distribution Protocol (LDP), Open Shortest Path First (OSPF), Protocol-Independent Multicast (PIM), and Routing Information Protocol (RIP).
