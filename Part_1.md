@@ -125,6 +125,86 @@ exec tail -f /dev/null
 
 **-A** stands for **Address** to specify IP address in which the daemon is listening to. Administrator use localhost to avoid access for external people.
 
+## Working
+### BGP
+
+An Autonomous System is usually:
+- a cloud provider,
+- a large company,
+- or a university network.
+Examples:
+- Cloudflare
+- Google
+- Orange
+Each AS has an **ASN** (Autonomous System Number), like *AS13335* for Cloudflare.
+
+Routers inside a company usually use protocols like:
+- OSPF
+- IS-IS
+- RIP
+These are Interior Gateway Protocols (IGP).
+
+But between companies/ISPs on the Internet, we use BGP.
+
+BGP's job is:
+"How can I reach network X, and through which ASes?" (Autonomous System)
+
+**Example**
+
+Imagine this:
+```
+[Your Network AS65001]
+          |
+      ISP A AS64500
+          |
+      ISP B AS64510
+          |
+    Google AS15169
+```
+
+Google advertises:
+
+```
+8.8.8.0/24 is reachable from AS15169
+```
+
+ISP B receives it and adds itself:
+
+```
+AS64510 AS15169
+```
+
+ISP A receives it:
+
+```
+AS64500 AS64510 AS15169
+```
+
+Your router finally receives:
+
+```
+AS65001 -> AS64500 -> AS64510 -> AS15169
+```
+
+This sequence is called the **AS_PATH.**
+
+#### 1. Neighbors establish a session
+Two routers become BGP peers (neighbors).
+
+They use:
+- TCP
+- Port 179
+First they exchange:
+- ASN
+- capabilities
+- timers
+- route information
+Example:
+
+```
+Router A <----TCP 179----> Router B
+```
+
 ## Terminology
 **FRRouting (FRR)**: IP routing protocol suite for Unix and Linux platforms.
 FRR includes protocol daemons for Border Gateway Protocol (BGP), Intermediate System to Intermediate System (IS-IS), Label Distribution Protocol (LDP), Open Shortest Path First (OSPF), Protocol-Independent Multicast (PIM), and Routing Information Protocol (RIP).
