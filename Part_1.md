@@ -205,6 +205,84 @@ Example:
 Router A <----TCP 179----> Router B
 ```
 
+#### 2. Routers exchange routes
+A router advertises:
+- destination prefixes,
+- path attributes.
+Example:
+```
+Network: 10.0.0.0/24
+AS_PATH: 64500 64510
+NEXT_HOP: 192.0.2.1
+```
+
+#### 3. Best path selection
+A router may receive multiple routes to the same destination.
+
+BGP chooses the "best" one using attributes.
+
+Common order (simplified):
+1. Highest LOCAL_PREF
+2. Shortest AS_PATH
+3. Lowest MED
+4. eBGP over iBGP
+5. Lowest IGP cost
+6. Oldest route
+7. Lowest router ID
+
+
+#### Important BGP attributes
+AS_PATH
+List of ASes crossed.
+
+Used to:
+- avoid loops,
+- prefer shorter paths.
+Example:
+```
+64500 64510 15169
+```
+
+**NEXT_HOP**
+
+IP address of the next router to reach the destination.
+LOCAL_PREF
+Used inside an AS.
+
+Higher value = preferred route.
+
+Example:
+```
+ISP1 LOCAL_PREF 200
+ISP2 LOCAL_PREF 100
+```
+
+Traffic prefers ISP1.
+
+**MED (Multi Exit Discriminator)**
+
+Suggests which entry point another AS should use.
+
+Lower MED is preferred.
+
+**eBGP vs iBGP**
+* eBGP (External BGP)
+
+Between different ASes.
+
+```
+AS65001 <-> AS64500
+```
+
+* iBGP (Internal BGP)
+
+Inside the same AS.
+```
+AS65001 router1 <-> AS65001 router2
+```
+
+Used so all routers inside an AS know external routes.
+
 ## Terminology
 **FRRouting (FRR)**: IP routing protocol suite for Unix and Linux platforms.
 FRR includes protocol daemons for Border Gateway Protocol (BGP), Intermediate System to Intermediate System (IS-IS), Label Distribution Protocol (LDP), Open Shortest Path First (OSPF), Protocol-Independent Multicast (PIM), and Routing Information Protocol (RIP).
