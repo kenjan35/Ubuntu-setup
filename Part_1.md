@@ -283,6 +283,25 @@ AS65001 router1 <-> AS65001 router2
 
 Used so all routers inside an AS know external routes.
 
+#### Why BGP is different from OSPF
+
+OSPF tries to find:
+- shortest path,
+- fastest convergence.
+BGP focuses on:
+- policies,
+- business decisions,
+- scalability.
+
+#### Loop prevention
+
+BGP prevents loops using AS_PATH.
+
+If a router sees its own ASN in the path:
+64500 64510 65001 64520
+
+and it is AS65001, it rejects the route.
+
 ## Terminology
 **FRRouting (FRR)**: IP routing protocol suite for Unix and Linux platforms.
 FRR includes protocol daemons for Border Gateway Protocol (BGP), Intermediate System to Intermediate System (IS-IS), Label Distribution Protocol (LDP), Open Shortest Path First (OSPF), Protocol-Independent Multicast (PIM), and Routing Information Protocol (RIP).
